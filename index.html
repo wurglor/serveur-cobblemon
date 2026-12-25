@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Serveur Cobblemon</title>
+<meta name="description" content="Télécharge un fichier, connecte-toi à Minecraft, et tu es sur le serveur.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8' shape-rendering='crispEdges'><path fill='%23467a3c' d='M0 0h8v3H0z'/><path fill='%23805a3b' d='M0 3h8v5H0z'/></svg>">
+<style>
+@font-face{font-family:"Pixelify Sans";font-weight:600;font-display:swap;src:url(polices/pixelify-sans-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Atkinson Hyperlegible";font-weight:400;font-display:swap;src:url(polices/atkinson-hyperlegible-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Atkinson Hyperlegible";font-weight:700;font-display:swap;src:url(polices/atkinson-hyperlegible-latin-700-normal.woff2) format("woff2")}
+:root{--herbe:#2f5d34;--ciel:#a9d6ee;--encre:#1c2b3a;--papier:#fff;--terre:#6b4a33;--or:#ffcf4a;--gris:#4d5c6a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--papier);color:var(--encre);font:18px/1.55 "Atkinson Hyperlegible",Verdana,sans-serif}
+h1,h2,.bouton{font-family:"Pixelify Sans","Trebuchet MS",sans-serif}
+.cadre{width:min(1040px,100% - 40px);margin-inline:auto}
+.scene{position:relative;min-height:min(780px,100svh);background:var(--ciel);overflow:hidden}
+.scene canvas{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated}
+.accueil{position:relative;padding-top:clamp(48px,10vh,104px)}
+h1{font-weight:600;font-size:clamp(42px,7.4vw,84px);line-height:1;letter-spacing:-.01em;margin:0;max-width:11ch;text-wrap:balance}
+.accroche{font-size:20px;max-width:34ch;margin:20px 0 28px}
+.bouton{display:inline-block;background:var(--or);color:#1c2b3a;font-size:25px;font-weight:600;line-height:1.1;text-decoration:none;padding:18px 26px 20px;border:4px solid #1c2b3a;box-shadow:inset 0 -7px #d99a1f,inset 0 4px #ffe9a3}
+.bouton:hover{background:#ffd966}
+.bouton:active{box-shadow:inset 0 5px #d99a1f;padding:21px 26px 17px}
+:focus-visible{outline:4px solid #2469d6;outline-offset:4px}
+.etat{margin:18px 0 0;font-weight:700;min-height:1.55em}
+.nuit{color:#fff}.nuit :focus-visible{outline-color:#fff}
+section{padding:72px 0 0}
+h2{font-weight:600;font-size:36px;line-height:1.1;margin:0 0 28px}
+.etapes{list-style:none;counter-reset:e;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:36px}
+.etapes li{counter-increment:e;border-top:8px solid var(--herbe);padding-top:16px}
+.etapes li::before{content:counter(e);font:600 44px/1 "Pixelify Sans",sans-serif;color:var(--herbe)}
+.etapes b{display:block;font-size:21px;margin:8px 0 4px}
+.etapes p{margin:0}
+details{border-top:2px solid #cfd8de;max-width:760px}details:last-of-type{border-bottom:2px solid #cfd8de}
+summary{cursor:pointer;font-weight:700;padding:16px 0}
+details p{margin:0 0 18px;max-width:64ch}
+a{color:#1d56b3}code{background:#e9eff3;padding:2px 6px;overflow-wrap:anywhere}
+footer{margin-top:88px;background:var(--terre);color:#fff;padding:28px 0;font-size:16px}footer a{color:#fff}
+.mobile{display:none;margin:18px 0 0}
+@media(max-width:760px){.mobile{display:block}.etapes{grid-template-columns:1fr;gap:28px}.scene{min-height:680px}.bouton{font-size:22px}}
+</style>
+</head>
+<body>
+<header class="scene" id="scene">
+  <canvas id="monde" aria-hidden="true"></canvas>
+  <div class="cadre accueil">
+    <h1>Viens jouer sur le serveur</h1>
+    <p class="accroche">Cobblemon, avec des créatures à capturer dans Minecraft. Un fichier à ouvrir, et tu y es.</p>
+    <a class="bouton" href="Jouer.bat" download="Jouer.bat">Télécharger Jouer.bat</a>
+    <p class="mobile">Ouvre cette page sur ton PC Windows pour installer le jeu.</p>
+    <p class="etat" id="etat" role="status"></p>
+  </div>
+</header>
+<main class="cadre">
+  <section>
+    <h2>Comment ça se passe</h2>
+    <ol class="etapes">
+      <li><b>Ouvre Jouer.bat</b><p>Il installe le jeu, Java et les mods tout seul. Ton Minecraft habituel ne change pas.</p></li>
+      <li><b>Connecte ton compte</b><p>Clique sur le bouton Microsoft qui s'affiche. C'est demandé une seule fois.</p></li>
+      <li><b>Joue</b><p>Le jeu rejoint le serveur directement. Pour revenir, utilise le raccourci sur ton Bureau.</p></li>
+    </ol>
+  </section>
+  <section>
+    <h2>En cas de souci</h2>
+    <details><summary>Mon navigateur ou Windows affiche un avertissement</summary><p>C'est normal pour un petit fichier sans signature payante. Dans le navigateur, choisis « Conserver ». Dans Windows, choisis « Exécuter », ou « Informations complémentaires » puis « Exécuter quand même ». Tu peux d'abord <a href="https://github.com/wurglor/serveur-cobblemon/blob/main/Jouer.bat">lire son contenu</a>.</p></details>
+    <details><summary>« You are not whitelisted on this server »</summary><p>Envoie ton pseudo Minecraft à la personne qui tient le serveur pour qu'elle t'ajoute.</p></details>
+    <details><summary>Le jeu n'arrive pas à se connecter</summary><p>Le serveur tourne sur un PC, il est donc parfois éteint. Demande s'il est allumé, puis relance le jeu.</p></details>
+    <details><summary>Est-ce que mon mot de passe est en sécurité ?</summary><p>Tu te connectes sur la page officielle de Microsoft, avec Prism Launcher, un lanceur Minecraft libre. Ni ce site ni Jouer.bat ne voient ton mot de passe.</p></details>
+    <details><summary>Je suis sur Mac ou Linux</summary><p>Installe l'<a href="https://modrinth.com/app">appli Modrinth</a>, puis le <a id="pack" href="https://modrinth.com/modpack/cobblemon-fabric">modpack Cobblemon officiel</a>. <span id="adresse"></span></p></details>
+    <details><summary>Je veux tout désinstaller</summary><p>Supprime le dossier <code>%LOCALAPPDATA%\ServeurCobblemon</code> et le raccourci du Bureau.</p></details>
+  </section>
+</main>
+<footer><div class="cadre">Il faut un compte Minecraft Java et Windows 10 ou 11. Site de fans, sans lien avec Mojang, Microsoft ou l'équipe de Cobblemon.</div></footer>
+<script>
+// Le paysage indique l'état du serveur : jour s'il est allumé, nuit s'il est éteint.
+const scene=document.getElementById('scene'),toile=document.getElementById('monde'),etat=document.getElementById('etat');
+let nuit=false;
+function alea(n){const x=Math.sin(n*127.1)*43758.5453;return x-Math.floor(x)}
+function dessine(){
+  const px=innerWidth<760?6:8,L=Math.ceil(scene.clientWidth/px),H=Math.ceil(scene.clientHeight/px);
+  toile.width=L;toile.height=H;const c=toile.getContext('2d');
+  const r=(x,y,w,h,f)=>{c.fillStyle=f;c.fillRect(Math.round(x),Math.round(y),w,h)};
+  r(0,0,L,H,nuit?'#16243f':'#a9d6ee');
+  const petit=L<130;
+  if(nuit)for(let i=0;i<70;i++)if(alea(i)>(petit?.75:.5))r(alea(i)*L,alea(i+99)*H*.6,1,1,'#dfe8ff');
+  const ax=L*.8,ay=H*(petit?.04:.12);r(ax,ay,11,11,nuit?'#e8ecf5':'#ffe07a');if(nuit){r(ax+2,ay+2,3,3,'#c4cce0');r(ax+7,ay+6,2,2,'#c4cce0')}
+  else if(!petit)for(const [x,y,w] of [[.56,.2,16],[.9,.33,13],[.66,.38,11]]){r(L*x,H*y,w,3,'#fff');r(L*x+3,H*y-2,w-7,2,'#fff')}
+  const plan=(base,amp,pas,g,fonce,terre,graine)=>{
+    for(let x=0;x<L;x+=pas){
+      const pente=Math.max(0,x/L-.32)*amp*(petit?.5:1.5);
+      const y=Math.round((H*base-pente-Math.sin(x/19+graine)*amp*.22-Math.sin(x/7+graine)*1.4)/pas)*pas;
+      r(x,y,pas,H-y,terre);r(x,y,pas,pas,g);
+      for(let k=1;k<(H-y)/pas;k++)if(alea(x*3+k*17+graine)>.78)r(x,y+k*pas,pas,pas,fonce);
+      if(graine===5&&!petit&&x>L*.5&&x%(pas*7)===0&&alea(x+7)>.3){
+        const t=6+Math.floor(alea(x)*5);r(x+1,y-t,2,t,nuit?'#2c2230':'#6b4a33');
+        r(x-3,y-t-5,10,5,nuit?'#1d3d33':'#467a3c');r(x-1,y-t-8,6,3,nuit?'#24493c':'#5c9449')}
+    }};
+  plan(.8,H*.3,4,nuit?'#294a5c':'#8dbb9a',nuit?'#223f52':'#7fae90',nuit?'#264557':'#86b594',2);
+  plan(.87,H*.16,4,nuit?'#2b5a40':'#5fa04c',nuit?'#33282e':'#75523a',nuit?'#3b2e33':'#805a3b',5);
+}
+function passe(n){nuit=n;scene.classList.toggle('nuit',n);dessine()}
+dessine();addEventListener('resize',dessine);
+(async()=>{
+  try{
+    const s=await(await fetch('serveur.json',{cache:'no-store'})).json();
+    document.getElementById('pack').href=s.modpack.url;
+    document.getElementById('pack').textContent='modpack Cobblemon '+s.modpack.version;
+    if(!s.adresse){etat.textContent='Le serveur ouvre bientôt. Tu peux déjà installer le jeu.';return}
+    document.getElementById('adresse').textContent='Ajoute ensuite le serveur '+s.adresse+' dans Multijoueur.';
+    const e=await(await fetch('https://api.mcsrvstat.us/3/'+encodeURIComponent(s.adresse))).json();
+    if(e.online){const n=e.players?.online||0;etat.textContent='Serveur allumé. '+(n?n+(n>1?' joueurs connectés.':' joueur connecté.'):'Personne en jeu pour le moment.')}
+    else{etat.textContent='Le serveur semble éteint pour le moment.';passe(true)}
+  }catch{/* sans état, la page reste utilisable */}
+})();
+</script>
+</body></html>

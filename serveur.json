@@ -1,0 +1,9 @@
+{
+  "nom": "Serveur Cobblemon",
+  "adresse": "",
+  "modpack": {
+    "version": "1.8.4",
+    "url": "https://cdn.modrinth.com/data/5FFgwNNP/versions/YQpPe5Iu/Cobblemon%20Official%20Modpack%20%5BFabric%5D%201.8.4.mrpack",
+    "sha512": "0404a1e5936eb15b3463885882c2c9f314b0232c62ba8cd1d32a81e22b38a67cead2624b2462482ce2a7fa435ade7e64c355d9ac40c9642c560fc7263ee4ad49"
+  }
+}
